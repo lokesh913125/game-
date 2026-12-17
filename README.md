@@ -1,44 +1,30 @@
-# RISE UP 3D — Poor to Rich 👑
+# RISE UP — Poor to Rich 🥺➜👑
 
-**Footpath se Arabpati tak!** A full 3D open-city life simulator that runs in the browser (Three.js, no install).
-Start on a city footpath with ₹50 and climb to a **₹100 Crore (1 Arab) net worth**.
+A Play Store–style **idle tap tycoon** with a live 3D scene, built with Three.js. You start on a footpath with ₹20. Tap, hustle, study, start businesses and become an **Arabpati** (₹1 billion).
 
-## Play
-Open `index.html` through any static web server (or deploy the folder to Vercel / GitHub Pages / Netlify):
+## How to play
+- **Tap the 3D scene** to earn money. Coins fly out and your character works.
+- **💼 Kaam** — switch jobs (beggar → kabadiwala → chaiwala → … → CEO), level up your Hustle, study (12th, B.Tech, MBA).
+- **🏪 Business** — 9 businesses from a chai stall to an airline. Buy x1/x10/MAX. Income doubles at levels 10/25/50/100.
+- **🏠 Assets** — homes (footpath → jhopdi → chawl → 2BHK → villa → penthouse → mansion → private island), vehicles (cycle → helicopter) and shopping. The 3D scene changes to match.
+- **🍛 Life** — food, sleep, and a casino (slots and coin toss).
+- **🏦 Paisa** — bank (1% daily interest), loans, and a share market with live charts and news (needs a smartphone).
+- **👤 Profile** — rank, 16 achievements, graphics quality, sound and music.
+- 🎁 Free gift every 2.5 min (2x earnings boost), random life events with choices, and offline earnings (up to 8 hours).
 
+## Run
+It's a static site, so any web server works:
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
+# open http://localhost:8000
 ```
 
-## Features
-- **Full 3D city**: downtown skyscrapers, slums, industrial zone, parks, rich villa district, beach, sea, and a private island with a bridge
-- **Day/night cycle** with dynamic sky, sunsets, moon & stars, glowing windows, street lights, bloom, real-time shadows, reflections
-- **Weather**: rain with sound, darker skies and fog
-- **Living city**: AI traffic (cars, taxis, auto-rickshaws, buses) and pedestrians
-- **Vehicles you can drive**: Bicycle, Scooty, Hatchback, SUV, Sports Car, Hypercar and a flyable **Helicopter** (land on rooftops!)
-- **Jobs**: Kabadiwala, Delivery Rider, Taxi Driver (missions with GPS) and office careers up to CEO with promotions
-- **Education**: 12th Pass → B.Tech → MBA at City College
-- **Economy**: bank with interest & loans, live **stock market** with news, **9 businesses** with upgrades, **8 properties** (rent income), luxury items that change your look
-- **Survival needs**: hunger, energy, health, happiness — eat at the dhaba, free langar at the temple, sleep at home, gym, hospital
-- **Casino**: slots & coin toss
-- **48 golden coins** hidden around the city (some on rooftops), loose cash pickups, random life events, 16 achievements, ranks
-- **Phone** with map (tap to set GPS waypoint), profile, assets, bank & stocks apps, settings
-- Procedural music & sound effects, auto-save, PC + mobile touch controls, 4 graphics presets with adaptive quality
-
-## Controls
-| PC | Action |
-|---|---|
-| WASD / Arrows | Move / drive |
-| Mouse drag, wheel | Look around, zoom |
-| Shift | Sprint / boost |
-| Space | Jump / handbrake / heli up |
-| C / Ctrl | Heli down |
-| E | Interact |
-| V | Get in / out of vehicle |
-| J | Start a job task |
-| P / Tab, M | Phone, Map |
-
-Mobile: joystick on the left, drag the right side to look, on-screen buttons.
-
-Built with [three.js](https://threejs.org) (vendored in `lib/`). All models, textures, music and sounds are generated procedurally in code.
+## Files
+- `js/main.js` — renderer, quality presets, tap input, loop
+- `js/scene.js` — 3D diorama (homes, city, day/night, coins)
+- `js/models.js` — character and vehicle models
+- `js/game.js` — economy, save/load, events
+- `js/ui.js` — HUD and tab panels
+- `js/data.js` — jobs, businesses, homes, items, stocks
+- `js/audio.js` — procedural sound and music
+- `lib/three.bundle.js` — Three.js with postprocessing (bundled)

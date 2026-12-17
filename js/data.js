@@ -1,8 +1,8 @@
 // ───────────────────────────────────────────────────────────
-//  RISE UP 3D — static game data (catalogs, prices, balancing)
+//  RISE UP 3D — idle "Poor to Rich" data & balancing
 // ───────────────────────────────────────────────────────────
-
 export const GOAL = 1e9; // ₹100 Crore = 1 Arab
+export const DAY_SECONDS = 60; // one in-game day = 60 real seconds
 
 export const RANKS = [
   { min: -Infinity, name: 'Footpath Fakir', icon: '🥺' },
@@ -16,91 +16,91 @@ export const RANKS = [
   { min: 10000000000, name: 'Kharabpati Legend', icon: '🌌' },
 ];
 
+// time = seconds of study
 export const EDUCATION = [
-  { id: 0, name: '10th Pass', fee: 0, classes: 0 },
-  { id: 1, name: '12th Pass', fee: 2500, classes: 3 },
-  { id: 2, name: 'B.Tech Degree', fee: 60000, classes: 5 },
-  { id: 3, name: 'MBA', fee: 400000, classes: 6 },
+  { id: 0, name: '10th Pass', fee: 0, time: 0 },
+  { id: 1, name: '12th Pass', fee: 2500, time: 45 },
+  { id: 2, name: 'B.Tech Degree', fee: 60000, time: 120 },
+  { id: 3, name: 'MBA', fee: 400000, time: 200 },
 ];
 
-// type: gig (missions) | shift (work at Office Tower)
+// pay = rupees per second while employed (tapping earns extra)
 export const JOBS = [
-  { id: 'scrap', name: 'Kabadiwala (Scrap Picker)', icon: '♻️', type: 'gig', edu: 0, needs: null,
-    desc: 'Collect 5 scrap items around the city and sell them at the Scrap Yard.', pay: '₹40 / item' },
-  { id: 'delivery', name: 'Delivery Rider', icon: '🛵', type: 'gig', edu: 0, needs: 'bike',
-    desc: 'Pick up food orders and deliver them fast. Faster = tip!', pay: '₹120 – ₹600 / order' },
-  { id: 'taxi', name: 'Taxi Driver', icon: '🚕', type: 'gig', edu: 0, needs: 'car',
-    desc: 'Pick up passengers and drop them at their destination.', pay: '₹800 – ₹3,000 / ride' },
-  { id: 'clerk', name: 'Office Assistant', icon: '🗂️', type: 'shift', edu: 1, needs: null, salary: 2500,
-    desc: '8-hour shift at the Office Tower. Needs 12th Pass.', pay: '₹2,500 / shift' },
-  { id: 'engineer', name: 'Software Engineer', icon: '💻', type: 'shift', edu: 2, needs: null, salary: 15000,
-    desc: 'Write code, fix bugs, drink chai. Needs B.Tech.', pay: '₹15,000 / shift' },
-  { id: 'manager', name: 'Bank Manager', icon: '🏦', type: 'shift', edu: 3, needs: null, salary: 45000,
-    desc: 'Manage a whole branch. Needs MBA.', pay: '₹45,000 / shift' },
-  { id: 'ceo', name: 'Corporate CEO', icon: '🎩', type: 'shift', edu: 3, needs: 'biz3', salary: 250000,
-    desc: 'Run a corporation. Needs MBA + 3 businesses owned.', pay: '₹2,50,000 / shift' },
+  { id: 'beggar', name: 'Bheekh Maangna', icon: '🥣', pay: 1, need: {} },
+  { id: 'rag', name: 'Kabadiwala', icon: '♻️', pay: 4, need: { item: 'sack' } },
+  { id: 'shoe', name: 'Boot Polish', icon: '👞', pay: 9, need: { item: 'kit' } },
+  { id: 'chai', name: 'Chaiwala', icon: '☕', pay: 20, need: { item: 'kettle' } },
+  { id: 'delivery', name: 'Delivery Boy', icon: '🛵', pay: 45, need: { veh: 'bicycle' } },
+  { id: 'clerk', name: 'Office Clerk', icon: '🗂️', pay: 110, need: { edu: 1 } },
+  { id: 'driver', name: 'Cab Driver', icon: '🚕', pay: 180, need: { veh: 'hatch' } },
+  { id: 'engineer', name: 'Software Engineer', icon: '💻', pay: 700, need: { edu: 2, item: 'laptop' } },
+  { id: 'manager', name: 'Bank Manager', icon: '🏦', pay: 2600, need: { edu: 3 } },
+  { id: 'ceo', name: 'Company CEO', icon: '🎩', pay: 14000, need: { edu: 3, biz: 3 } },
 ];
 
+// mult = bonus on ALL income while owned
 export const VEHICLES = [
-  { id: 'bicycle', name: 'Bicycle', icon: '🚲', price: 3500, speed: 15, kind: 'bike', color: 0x2a9d8f },
-  { id: 'scooter', name: 'Scooty', icon: '🛵', price: 65000, speed: 24, kind: 'bike', color: 0xe63946 },
-  { id: 'hatch', name: 'Hatchback', icon: '🚗', price: 550000, speed: 32, kind: 'car', color: 0xf1faee },
-  { id: 'suv', name: 'SUV', icon: '🚙', price: 1800000, speed: 36, kind: 'car', color: 0x1d3557 },
-  { id: 'sports', name: 'Sports Car', icon: '🏎️', price: 15000000, speed: 50, kind: 'car', color: 0xffb703 },
-  { id: 'hyper', name: 'Hypercar', icon: '🏁', price: 60000000, speed: 66, kind: 'car', color: 0x7b2cbf },
-  { id: 'heli', name: 'Helicopter', icon: '🚁', price: 250000000, speed: 48, kind: 'heli', color: 0x111111 },
+  { id: 'bicycle', name: 'Cycle', icon: '🚲', price: 3500, mult: 0.02, color: 0x2a9d8f },
+  { id: 'scooter', name: 'Scooty', icon: '🛵', price: 65000, mult: 0.04, color: 0xe63946 },
+  { id: 'hatch', name: 'Hatchback', icon: '🚗', price: 550000, mult: 0.06, color: 0xf1faee },
+  { id: 'suv', name: 'SUV', icon: '🚙', price: 1800000, mult: 0.08, color: 0x1d3557 },
+  { id: 'sports', name: 'Sports Car', icon: '🏎️', price: 15000000, mult: 0.12, color: 0xffb703 },
+  { id: 'hyper', name: 'Hypercar', icon: '🏁', price: 60000000, mult: 0.15, color: 0x7b2cbf },
+  { id: 'heli', name: 'Helicopter', icon: '🚁', price: 250000000, mult: 0.2, color: 0x111111 },
 ];
 
-// comfort: energy % restored by sleep, happy: base happiness while living there
+// the best owned property becomes your home (shown in 3D)
 export const PROPERTIES = [
-  { id: 'footpath', name: 'Footpath Corner', icon: '🛏️', price: 0, comfort: 55, happy: 15, desc: 'A tarp and a cardboard box. Free!' },
-  { id: 'shack', name: 'Jhopdi (Slum Shack)', icon: '🛖', price: 15000, comfort: 70, happy: 28, desc: 'Tin roof, but it is yours.' },
-  { id: 'room', name: '1RK Chawl Room', icon: '🚪', price: 150000, comfort: 80, happy: 40, desc: 'One room, one kitchen, big dreams.' },
-  { id: 'flat', name: '2BHK Flat', icon: '🏢', price: 2500000, comfort: 90, happy: 55, desc: 'Society flat with a lift and a watchman.' },
-  { id: 'villa', name: 'Sea-View Villa', icon: '🏡', price: 20000000, comfort: 100, happy: 70, desc: 'Pool, garden and a view of the sea.' },
-  { id: 'penthouse', name: 'Sky Penthouse', icon: '🌆', price: 120000000, comfort: 100, happy: 82, desc: 'Top floor of the tallest tower.' },
-  { id: 'mansion', name: 'Royal Mansion', icon: '🏰', price: 500000000, comfort: 100, happy: 92, desc: 'Marble everything. Helipad included.' },
-  { id: 'island', name: 'Private Island', icon: '🏝️', price: 2000000000, comfort: 100, happy: 100, desc: 'Your own island. Reach it by the bridge or helicopter.' },
+  { id: 'footpath', name: 'Footpath', icon: '🛏️', price: 0, mult: 0, happy: 10, desc: 'Ek tarpaulin aur cardboard. Free!' },
+  { id: 'shack', name: 'Jhopdi', icon: '🛖', price: 15000, mult: 0.05, happy: 25, desc: 'Tin ki chhat, par apni hai.' },
+  { id: 'room', name: '1RK Chawl Room', icon: '🚪', price: 150000, mult: 0.1, happy: 38, desc: 'Ek kamra, bade sapne.' },
+  { id: 'flat', name: '2BHK Flat', icon: '🏢', price: 2500000, mult: 0.2, happy: 52, desc: 'Society, lift aur watchman.' },
+  { id: 'villa', name: 'Sea-View Villa', icon: '🏡', price: 20000000, mult: 0.35, happy: 66, desc: 'Pool, garden aur samundar.' },
+  { id: 'penthouse', name: 'Sky Penthouse', icon: '🌆', price: 120000000, mult: 0.5, happy: 78, desc: 'Sabse oonchi building ka top floor.' },
+  { id: 'mansion', name: 'Royal Mansion', icon: '🏰', price: 500000000, mult: 0.75, happy: 90, desc: 'Marble, sone ka gumbad, helipad.' },
+  { id: 'island', name: 'Private Island', icon: '🏝️', price: 2000000000, mult: 1, happy: 100, desc: 'Poora island aapka.' },
 ];
 
-// income per game-day at level 1; each level +45% income, upgrade cost = price * 0.6 * level
+// income = ₹/sec per level. cost of next level = price * 1.17^level
 export const BUSINESSES = [
-  { id: 'chai', name: 'Chai Tapri', icon: '☕', price: 8000, income: 1400 },
-  { id: 'panipuri', name: 'Pani Puri Cart', icon: '🥟', price: 25000, income: 4000 },
-  { id: 'kirana', name: 'Kirana Store', icon: '🏪', price: 200000, income: 28000 },
-  { id: 'cafe', name: 'Cafe & Bakery', icon: '🧁', price: 1200000, income: 150000 },
-  { id: 'gymchain', name: 'Fitness Club', icon: '🏋️', price: 6000000, income: 700000 },
-  { id: 'hotel', name: '5-Star Hotel', icon: '🏨', price: 30000000, income: 3200000 },
-  { id: 'tech', name: 'Tech Startup', icon: '🚀', price: 120000000, income: 12000000 },
-  { id: 'film', name: 'Film Studio', icon: '🎬', price: 500000000, income: 46000000 },
-  { id: 'airline', name: 'Airline', icon: '✈️', price: 2000000000, income: 170000000 },
+  { id: 'chai', name: 'Chai Tapri', icon: '☕', price: 5000, income: 9 },
+  { id: 'panipuri', name: 'Pani Puri Cart', icon: '🥟', price: 25000, income: 38 },
+  { id: 'kirana', name: 'Kirana Store', icon: '🏪', price: 150000, income: 190 },
+  { id: 'cafe', name: 'Cafe & Bakery', icon: '🧁', price: 1000000, income: 1050 },
+  { id: 'gymchain', name: 'Fitness Club', icon: '🏋️', price: 6000000, income: 5600 },
+  { id: 'hotel', name: '5-Star Hotel', icon: '🏨', price: 40000000, income: 33000 },
+  { id: 'tech', name: 'Tech Startup', icon: '🚀', price: 250000000, income: 180000 },
+  { id: 'film', name: 'Film Studio', icon: '🎬', price: 1500000000, income: 1000000 },
+  { id: 'airline', name: 'Airline', icon: '✈️', price: 10000000000, income: 6000000 },
 ];
-export const BIZ_MAX_LEVEL = 10;
+export const BIZ_GROWTH = 1.17;
+export const BIZ_MILESTONES = [10, 25, 50, 100]; // each doubles that business' income
 
+// tool = needed for jobs, tap = % bonus to tapping, happy = happiness
 export const ITEMS = [
-  { id: 'phone', name: 'Smartphone', icon: '📱', price: 12000, happy: 4, desc: 'Unlocks Bank & Stocks apps on your phone (press P).' },
-  { id: 'clothes', name: 'Branded Clothes', icon: '👕', price: 6000, happy: 4, desc: 'No more torn shirt. Looks fresh!' },
-  { id: 'shades', name: 'Aviator Shades', icon: '🕶️', price: 25000, happy: 3, desc: 'Instant swag.' },
-  { id: 'suit', name: 'Designer Suit', icon: '🤵', price: 150000, happy: 6, desc: 'Dress like the boss you are.' },
-  { id: 'chain', name: 'Gold Chain', icon: '📿', price: 400000, happy: 5, desc: 'Heavy. Shiny. Necessary.' },
-  { id: 'watch', name: 'Luxury Watch', icon: '⌚', price: 2500000, happy: 6, desc: 'Time is money. Literally.' },
-  { id: 'ring', name: 'Diamond Ring', icon: '💍', price: 15000000, happy: 6, desc: 'Sparkles in the sunlight.' },
-  { id: 'yacht', name: 'Super Yacht', icon: '🛥️', price: 400000000, happy: 8, desc: 'Docked at the island pier.' },
+  { id: 'sack', name: 'Kabaad ki Bori', icon: '🛍️', price: 150, tap: 0, happy: 0, tool: true, desc: 'Kabadiwala job ke liye.' },
+  { id: 'kit', name: 'Boot Polish Kit', icon: '🧴', price: 800, tap: 0, happy: 1, tool: true, desc: 'Boot Polish job ke liye.' },
+  { id: 'kettle', name: 'Chai ki Ketli', icon: '🫖', price: 2500, tap: 0, happy: 1, tool: true, desc: 'Chaiwala job ke liye.' },
+  { id: 'phone', name: 'Smartphone', icon: '📱', price: 12000, tap: 0.1, happy: 4, desc: 'Stock market app unlock.' },
+  { id: 'clothes', name: 'Branded Kapde', icon: '👕', price: 8000, tap: 0.1, happy: 4, desc: 'Phate kapdon ko bye-bye.' },
+  { id: 'laptop', name: 'Laptop', icon: '💻', price: 55000, tap: 0.1, happy: 3, tool: true, desc: 'Software Engineer job ke liye.' },
+  { id: 'shades', name: 'Aviator Chashma', icon: '🕶️', price: 25000, tap: 0.1, happy: 3, desc: 'Instant swag.' },
+  { id: 'suit', name: 'Designer Suit', icon: '🤵', price: 200000, tap: 0.2, happy: 6, desc: 'Boss wali feeling.' },
+  { id: 'chain', name: 'Sone ki Chain', icon: '📿', price: 600000, tap: 0.2, happy: 5, desc: 'Bhaari. Chamakdar.' },
+  { id: 'chef', name: 'Personal Chef', icon: '👨‍🍳', price: 5000000, tap: 0, happy: 8, desc: 'Bhookh khud manage hogi (auto-eat).' },
+  { id: 'watch', name: 'Luxury Watch', icon: '⌚', price: 4000000, tap: 0.3, happy: 6, desc: 'Time is money.' },
+  { id: 'ring', name: 'Diamond Ring', icon: '💍', price: 30000000, tap: 0.4, happy: 6, desc: 'Dhoop me chamakti hai.' },
+  { id: 'yacht', name: 'Super Yacht', icon: '🛥️', price: 800000000, tap: 0.5, happy: 10, desc: 'Island ke kinare khadi.' },
 ];
 
-export const FOOD = {
-  dhaba: [
-    { id: 'chai', name: 'Cutting Chai', icon: '☕', price: 10, hunger: 5, energy: 8, happy: 1 },
-    { id: 'vadapav', name: 'Vada Pav', icon: '🍔', price: 20, hunger: 18, energy: 2, happy: 1 },
-    { id: 'thali', name: 'Full Thali', icon: '🍛', price: 120, hunger: 50, energy: 5, happy: 3 },
-    { id: 'biryani', name: 'Biryani', icon: '🍚', price: 250, hunger: 65, energy: 5, happy: 6 },
-  ],
-  restaurant: [
-    { id: 'pizza', name: 'Wood-fired Pizza', icon: '🍕', price: 900, hunger: 60, energy: 5, happy: 8 },
-    { id: 'sushi', name: 'Sushi Platter', icon: '🍣', price: 4000, hunger: 70, energy: 10, happy: 14 },
-    { id: 'royal', name: 'Royal Feast', icon: '🦞', price: 25000, hunger: 100, energy: 25, happy: 25 },
-  ],
-};
+export const FOOD = [
+  { id: 'chai', name: 'Cutting Chai', icon: '☕', price: 10, hunger: 6, energy: 10, happy: 0 },
+  { id: 'vadapav', name: 'Vada Pav', icon: '🍔', price: 20, hunger: 20, energy: 2, happy: 1 },
+  { id: 'thali', name: 'Full Thali', icon: '🍛', price: 150, hunger: 55, energy: 5, happy: 3 },
+  { id: 'biryani', name: 'Biryani', icon: '🍚', price: 400, hunger: 70, energy: 5, happy: 6 },
+  { id: 'pizza', name: 'Pizza Party', icon: '🍕', price: 2500, hunger: 80, energy: 10, happy: 12 },
+  { id: 'royal', name: '5-Star Feast', icon: '🦞', price: 50000, hunger: 100, energy: 30, happy: 25 },
+];
 
 export const STOCKS = [
   { sym: 'CHAI', name: 'Chai Corp', price: 45, vol: 0.012, drift: 0.0004 },
@@ -112,31 +112,30 @@ export const STOCKS = [
 ];
 
 export const ACHIEVEMENTS = [
-  { id: 'first', name: 'First Kamai', icon: '🪙', desc: 'Earn your first rupee from a job.' },
-  { id: 'langar', name: 'Blessed', icon: '🙏', desc: 'Eat at the temple langar.' },
-  { id: 'wheels', name: 'Got Wheels', icon: '🚲', desc: 'Buy your first vehicle.' },
-  { id: 'roof', name: 'A Roof At Last', icon: '🛖', desc: 'Buy your first property.' },
-  { id: 'lakh', name: 'Lakhpati', icon: '💵', desc: 'Reach ₹1 Lakh net worth.' },
-  { id: 'crore', name: 'Crorepati', icon: '💰', desc: 'Reach ₹1 Crore net worth.' },
-  { id: 'arab', name: 'Arabpati', icon: '👑', desc: 'Reach ₹100 Crore net worth — you WON!' },
-  { id: 'boss', name: 'Malik', icon: '🏪', desc: 'Own your first business.' },
-  { id: 'tycoon', name: 'Tycoon', icon: '🏭', desc: 'Own 5 different businesses.' },
-  { id: 'trader', name: 'Dalal Street', icon: '📈', desc: 'Make ₹1 Lakh profit from stocks.' },
-  { id: 'mba', name: 'Padha Likha', icon: '🎓', desc: 'Complete your MBA.' },
-  { id: 'sky', name: 'Sky King', icon: '🚁', desc: 'Buy the helicopter.' },
-  { id: 'coins', name: 'Treasure Hunter', icon: '🏅', desc: 'Find 20 golden coins.' },
-  { id: 'jackpot', name: 'Jackpot!', icon: '🎰', desc: 'Win a jackpot at the casino.' },
-  { id: 'fit', name: 'Bahubali', icon: '💪', desc: 'Reach fitness level 10.' },
-  { id: 'island', name: 'Island Owner', icon: '🏝️', desc: 'Buy the private island.' },
+  { id: 'tap100', name: 'Mehnati', icon: '👆', desc: '100 baar tap karo.' },
+  { id: 'tap1000', name: 'Tap Machine', icon: '🔥', desc: '1,000 baar tap karo.' },
+  { id: 'job', name: 'Pehli Naukri', icon: '💼', desc: 'Bheekh chhod ke pehli job lo.' },
+  { id: 'wheels', name: 'Got Wheels', icon: '🚲', desc: 'Pehli gaadi kharido.' },
+  { id: 'roof', name: 'Sar pe Chhat', icon: '🛖', desc: 'Pehla ghar kharido.' },
+  { id: 'boss', name: 'Malik', icon: '🏪', desc: 'Pehla business kharido.' },
+  { id: 'tycoon', name: 'Tycoon', icon: '🏭', desc: '5 alag business owner bano.' },
+  { id: 'lakh', name: 'Lakhpati', icon: '💵', desc: '₹1 Lakh net worth.' },
+  { id: 'crore', name: 'Crorepati', icon: '💰', desc: '₹1 Crore net worth.' },
+  { id: 'arab', name: 'Arabpati', icon: '👑', desc: '₹100 Crore net worth — JEET GAYE!' },
+  { id: 'trader', name: 'Dalal Street', icon: '📈', desc: 'Stocks se ₹1 Lakh profit.' },
+  { id: 'mba', name: 'Padha Likha', icon: '🎓', desc: 'MBA poora karo.' },
+  { id: 'sky', name: 'Sky King', icon: '🚁', desc: 'Helicopter kharido.' },
+  { id: 'jackpot', name: 'Jackpot!', icon: '🎰', desc: 'Casino me jackpot jeeto.' },
+  { id: 'honest', name: 'Imaandaar', icon: '😇', desc: 'Mila hua wallet wapas karo.' },
+  { id: 'island', name: 'Island Owner', icon: '🏝️', desc: 'Private island kharido.' },
 ];
 
 export const TIPS = [
-  'Tip: The temple gives free langar (food) once a day — great when you are broke!',
-  'Tip: Golden coins are hidden all over the city. Some are on rooftops…',
-  'Tip: Keep money in the bank — pickpockets love full pockets at night.',
-  'Tip: Businesses pay you every hour, even while you sleep.',
-  'Tip: Buy a smartphone to trade stocks from anywhere.',
-  'Tip: Better homes give more energy and happiness when you sleep.',
-  'Tip: Happy workers earn more. Happiness boosts your job pay.',
-  'Tip: Click the big map in your phone to set a GPS waypoint.',
+  'Tip: Screen pe tap karo — har tap paisa deta hai!',
+  'Tip: Business har second kamata hai, game band ho tab bhi.',
+  'Tip: Bhookh kam ho to kamai aadhi ho jaati hai. Khana khate raho!',
+  'Tip: Bada ghar aur gaadi saari kamai pe bonus dete hain.',
+  'Tip: Business ke 10, 25, 50, 100 level pe kamai double hoti hai.',
+  'Tip: 🎁 Free gift har kuch minute me milta hai.',
+  'Tip: Bank me paisa rakho — roz 1% byaaj milta hai.',
 ];
