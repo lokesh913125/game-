@@ -127,7 +127,7 @@ export class Diorama {
     this.scene.add(this.human.group);
     this.bowl = mesh(new THREE.CylinderGeometry(0.22, 0.14, 0.12, 14), new THREE.MeshStandardMaterial({ color: 0x9aa0a6, metalness: 0.9, roughness: 0.3 }), 0, 0.06, 0.6);
     this.human.group.add(this.bowl);
-    this.buildCoins();
+    this.buildCoins(); this.buildFamily();
     this.tapAnim = 0; this.sleeping = false;
   }
 
@@ -382,6 +382,25 @@ export class Diorama {
   }
   setSleeping(on) { this.sleeping = on; }
 
+  // ── partner, kids, pet ──
+  buildFamily() {
+    this.partner = makeHuman({ shirt: 0xd63384, pants: 0x6f42c1, skin: 0xc68642, hair: 0x2b1a10, shoes: 0x3e2723 });
+    const hair = mesh(new THREE.BoxGeometry(0.5, 0.75, 0.22), new THREE.MeshStandardMaterial({ color: 0x2b1a10, roughness: 0.9 }), 0, 1.7, -0.16);
+    this.partner.group.add(hair);
+    this.kidH = [0x2a9df4, 0xffb703, 0x80ed99].map(c => { const k = makeHuman({ shirt: c, pants: 0x22223b, skin: 0xc68642 }); k.group.scale.setScalar(0.6); return k; });
+    const dog = new THREE.Group(), fur = new THREE.MeshStandardMaterial({ color: 0xb5835a, roughness: 0.9 });
+    dog.add(mesh(new THREE.BoxGeometry(0.32, 0.3, 0.7), fur, 0, 0.42, 0), mesh(new THREE.BoxGeometry(0.28, 0.28, 0.3), fur, 0, 0.66, 0.42), mesh(new THREE.BoxGeometry(0.14, 0.12, 0.16), fur, 0, 0.6, 0.62));
+    for (const [x, z] of [[-0.11, 0.26], [0.11, 0.26], [-0.11, -0.26], [0.11, -0.26]]) dog.add(mesh(new THREE.BoxGeometry(0.08, 0.3, 0.08), fur, x, 0.15, z));
+    this.dogTail = mesh(new THREE.BoxGeometry(0.06, 0.06, 0.3), fur, 0, 0.55, -0.45); dog.add(this.dogTail);
+    this.dog = dog;
+    for (const o of [this.partner.group, ...this.kidH.map(k => k.group), dog]) { o.visible = false; this.scene.add(o); }
+  }
+  setFamily(partner, kids, pet) {
+    this.partner.group.visible = !!partner;
+    this.kidH.forEach((k, i) => (k.group.visible = i < kids));
+    this.dog.visible = !!pet;
+  }
+
   // ── per frame ──
   update(dt, dayFrac, w, h) {
     this.t += dt;
@@ -445,6 +464,11 @@ export class Diorama {
       hm.armR.rotation.x = -this.tapAnim * 2.4; hm.armL.rotation.x = -this.tapAnim * 0.8;
     }
     hm.group.rotation.y = Math.sin(this.t * 0.5) * 0.15;
+    const [cx, cy, cz] = this.charPos;
+    this.partner.group.position.set(cx + 1.15, cy, cz + 0.1); this.partner.group.rotation.y = -0.25 + Math.sin(this.t * 0.6) * 0.1;
+    animateHuman(this.partner, 0, 0); this.partner.body.position.y = Math.sin(this.t * 2 + 1) * 0.015;
+    this.kidH.forEach((k, i) => { k.group.position.set(cx - 0.9 - i * 0.7, cy, cz + 0.6 + (i % 2) * 0.4); k.group.rotation.y = 0.3; animateHuman(k, 0, 0); k.body.position.y = Math.abs(Math.sin(this.t * 3 + i)) * 0.06; });
+    this.dog.position.set(cx + 0.6, cy, cz + 1.3); this.dog.rotation.y = 0.6 + Math.sin(this.t * 0.8) * 0.3; this.dogTail.rotation.y = Math.sin(this.t * 12) * 0.6;
     this.tapAnim = Math.max(0, this.tapAnim - dt * 4);
 
     for (const c of this.coins) {

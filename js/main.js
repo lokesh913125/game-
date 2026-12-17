@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────
-//  RISE UP — Poor to Rich: bootstrap, renderer, tap input, loop
+//  RISE UP — Poor to Rich life sim: bootstrap, renderer, payday effects, loop
 // ───────────────────────────────────────────────────────────
 import * as THREE from '../lib/three.bundle.js';
 import { Diorama } from './scene.js';
@@ -57,18 +57,16 @@ game.onLook = () => {
   scene.setVehicle(game.bestVehicle()?.id || null);
   scene.setOutfit(s.items, s.job);
   scene.setYacht(s.items.includes('yacht'));
+  scene.setFamily(!!s.partner, s.kids.length, !!s.pet);
 };
 
-// ── tapping the 3D scene ──
+// ── payday: coins fly out of the character ──
 let started = false;
-canvas.addEventListener('pointerdown', e => {
-  if (!started) return;
-  audio.init();
-  const v = game.tap(); if (!v) return;
-  ui.pop(e.clientX, e.clientY, '+' + fmt(v));
-  scene.burst(2 + Math.min(4, Math.floor(Math.log10(v + 1))));
-  audio.play('coin');
-});
+game.onPayday = net => {
+  ui.payday(net);
+  if (net > 0) { scene.burst(4 + Math.min(10, Math.floor(Math.log10(net + 1)))); audio.play('coin'); }
+  else audio.play('error');
+};
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 
 // ── menu ──
@@ -102,10 +100,12 @@ function start(load) {
   started = true;
   $('#menu').classList.add('hidden'); $('#hud').classList.remove('hidden'); $('#sheet').classList.remove('hidden');
   size(); ui.render(true);
-  if (!load) ui.modal('🥺 Footpath se shuruat…', `<p>Shehar ke footpath pe aankh khuli. Jeb me sirf <b class="gold">₹20</b> aur aankhon me bade sapne.</p>
-      <p>👆 <b>Upar 3D scene pe tap karo</b> — har tap paisa deta hai.<br>💼 Kaam badlo, 🏪 business kharido, 🏠 ghar aur 🚗 gaadi lo.</p>
-      <p>🎯 Target: <b class="gold">₹1 Arab</b> — Arabpati bano!</p>`, [['Chalo shuru karein! 💪']]);
-  else if (offline > 1) { ui.modal('💤 Wapas aagaye!', `<p>Aapke jaane ke baad bhi kamai chalti rahi.</p><p class="center" style="font-size:28px"><b class="gold">+${fmt(offline)}</b></p>`, [['Paisa lo 💰']]); audio.play('cash'); }
+  if (!load) ui.modal('🥺 18 saal, footpath, ₹500', `<p>Aap <b>${game.s.name}</b> ho — 18 saal ke, shehar ke footpath pe. Jeb me sirf <b class="gold">₹500</b> aur aankhon me bade sapne.</p>
+      <p>📅 Har mahine <b>salary</b> aati hai aur <b>kharche</b> (khana, kiraya, gaadi, tax) katte hain. Umar badhti rehti hai.</p>
+      <p>💼 Kaam ka saamaan khareedo, padho, business kholo, ghar-gaadi lo, shaadi karo aur parivaar banao.</p>
+      <p>🎯 Target: <b class="gold">₹100 Crore (1 Arab)</b> — umar khatam hone se pehle!</p><p class="muted">Tip: Shopping tab se ₹200 ki Kabaad ki Bori lo aur Kabadiwala bano.</p>`, [['Chalo shuru karein! 💪']]);
+  else if (Math.abs(offline) > 1) { ui.modal('📅 Wapas aagaye!', `<p>Aapke jaane ke baad zindagi chalti rahi (max 6 mahine).</p><p class="center" style="font-size:28px"><b class="${offline >= 0 ? 'gold' : 'bad'}">${offline >= 0 ? '+' : ''}${fmt(offline)}</b></p>`, [['Theek hai 👍']]); audio.play('cash'); }
+  if (load && game.s.dead) setTimeout(() => ui.showDeath(), 300);
   game.save();
 }
 
@@ -114,9 +114,7 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (started) { game.step(dt); ui.update(dt); }
-  const sleeping = started && game.s.sleep > 0;
-  scene.setSleeping(sleeping);
-  scene.update(dt, sleeping ? 0.95 : game.dayFrac, W, H);
+  scene.update(dt, 0.42, W, H); // fixed sunny day — no day/night cycle
   if (composer) composer.render(); else renderer.render(scene.scene, scene.camera);
 }
 

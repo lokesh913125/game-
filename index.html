@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f1a">
 <title>RISE UP — Poor to Rich</title>
-<meta name="claude:search" content="An idle tap tycoon life simulator: start as a beggar on the footpath and tap to earn, take jobs, study, buy businesses, homes, cars and luxury items until you are a billionaire. Your 3D home, ride and character upgrade as you grow richer, with day and night. Poor to rich clicker game, idle business tycoon, life sim.">
+<meta name="claude:search" content="A realistic Indian poor-to-rich life simulator: start at 18 as a beggar on the footpath and grow up month by month. Earn a monthly salary, study, change jobs, buy businesses, homes, cars and luxury items, date, marry, raise kids and pass your wealth to the next generation. Your 3D home, car and family appear in the scene. Rich life sim, idle business tycoon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Bungee&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -34,21 +34,20 @@
     <div id="money" class="glass">
       <div id="h-rank">🥺 Footpath Fakir</div>
       <div id="h-cash">₹0</div>
-      <div id="h-ps">+₹0/sec</div>
+      <div id="h-ps">+₹0/mahina</div>
     </div>
     <div id="side">
-      <div id="clock" class="glass"><b id="h-day">Din 1</b><span id="h-time">7:00 AM</span></div>
-      <button id="gift" class="glass">🎁<span id="gift-t"></span></button>
-      <div id="boost" class="hidden">⚡2x <span id="boost-t"></span></div>
+      <div id="clock" class="glass"><b id="h-age">🎂 18 saal</b><span id="h-month">Jan</span><div id="mbar"><i></i></div></div>
+      <div id="speed" class="glass"><button data-sp="0">⏸</button><button data-sp="1">▶</button><button data-sp="4">⏩</button></div>
     </div>
   </div>
   <div id="needs" class="glass">
-    <div class="need" id="n-hunger"><span>🍔</span><div class="bar"><i></i></div></div>
-    <div class="need" id="n-energy"><span>⚡</span><div class="bar"><i></i></div></div>
+    <div class="need" id="n-health"><span>❤️</span><div class="bar"><i></i></div></div>
     <div class="need" id="n-happy"><span>😊</span><div class="bar"><i></i></div></div>
+    <div class="need" id="n-smarts"><span>🧠</span><div class="bar"><i></i></div></div>
+    <div class="need" id="n-looks"><span>✨</span><div class="bar"><i></i></div></div>
   </div>
-  <div id="taphint">👆 TAP KARO, PAISA KAMAO!</div>
-  <div id="sleepz" class="hidden">Z z z…</div>
+  <div id="payday" class="hidden"></div>
   <div id="toasts"></div>
   <div id="bigtoast"></div>
 </div>
@@ -57,8 +56,11 @@
   <div id="tabs">
     <button data-tab="work" class="on">💼<span>Kaam</span></button>
     <button data-tab="biz">🏪<span>Business</span></button>
-    <button data-tab="assets">🏠<span>Assets</span></button>
-    <button data-tab="life">🍛<span>Life</span></button>
+    <button data-tab="home">🏠<span>Ghar</span></button>
+    <button data-tab="car">🚗<span>Gaadi</span></button>
+    <button data-tab="shop">🛍️<span>Shopping</span></button>
+    <button data-tab="love">❤️<span>Rishte</span></button>
+    <button data-tab="life">🌴<span>Life</span></button>
     <button data-tab="money">🏦<span>Paisa</span></button>
     <button data-tab="me">👤<span>Profile</span></button>
   </div>
