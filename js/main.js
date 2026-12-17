@@ -58,6 +58,7 @@ game.onLook = () => {
   scene.setOutfit(s.items, s.job);
   scene.setYacht(s.items.includes('yacht'));
   scene.setFamily(!!s.partner, s.kids.length, !!s.pet);
+  scene.setAge(game.age);
 };
 
 // ── payday: coins fly out of the character ──
@@ -100,10 +101,10 @@ function start(load) {
   started = true;
   $('#menu').classList.add('hidden'); $('#hud').classList.remove('hidden'); $('#sheet').classList.remove('hidden');
   size(); ui.render(true);
-  if (!load) ui.modal('🥺 18 saal, footpath, ₹500', `<p>Aap <b>${game.s.name}</b> ho — 18 saal ke, shehar ke footpath pe. Jeb me sirf <b class="gold">₹500</b> aur aankhon me bade sapne.</p>
-      <p>📅 Har mahine <b>salary</b> aati hai aur <b>kharche</b> (khana, kiraya, gaadi, tax) katte hain. Umar badhti rehti hai.</p>
-      <p>💼 Kaam ka saamaan khareedo, padho, business kholo, ghar-gaadi lo, shaadi karo aur parivaar banao.</p>
-      <p>🎯 Target: <b class="gold">₹100 Crore (1 Arab)</b> — umar khatam hone se pehle!</p><p class="muted">Tip: Shopping tab se ₹200 ki Kabaad ki Bori lo aur Kabadiwala bano.</p>`, [['Chalo shuru karein! 💪']]);
+  if (!load) ui.modal('🏚️ Ek Anath ki Kahani', `<p>Aap <b>${game.s.name}</b> ho — 14 saal ke. Na maa ka pata, na baap ka. <b>Shanti Anathalay</b> me bade hue, aur aaj wahan se nikal ke shehar ke footpath pe ho.</p>
+      <p>Jeb me sirf <b class="gold">₹200</b>. Na koi parivaar, na sahara — bas aap aur aapke sapne.</p>
+      <p>📅 Har mahine kamai aati hai aur kharche katte hain. Umar badhti rehti hai. 18 ke baad license, business, bank, shares sab khulega.</p>
+      <p>🎯 Target: <b class="gold">₹100 Crore (1 Arab)</b>. Aur jab ameer bano, to anathalay ko mat bhoolna. 🙏</p><p class="muted">Tip: Shopping tab se ₹200 ki Kabaad ki Bori lo aur Kabadiwala bano.</p>`, [['Chalo, zindagi badalte hain! 💪']]);
   else if (Math.abs(offline) > 1) { ui.modal('📅 Wapas aagaye!', `<p>Aapke jaane ke baad zindagi chalti rahi (max 6 mahine).</p><p class="center" style="font-size:28px"><b class="${offline >= 0 ? 'gold' : 'bad'}">${offline >= 0 ? '+' : ''}${fmt(offline)}</b></p>`, [['Theek hai 👍']]); audio.play('cash'); }
   if (load && game.s.dead) setTimeout(() => ui.showDeath(), 300);
   game.save();

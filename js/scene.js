@@ -381,6 +381,7 @@ export class Diorama {
     this.tapAnim = 1;
   }
   setSleeping(on) { this.sleeping = on; }
+  setAge(age) { this.human.group.scale.setScalar(0.74 + Math.min(1, Math.max(0, (age - 14) / 4)) * 0.26); }
 
   // ── partner, kids, pet ──
   buildFamily() {

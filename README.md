@@ -1,20 +1,27 @@
 # RISE UP — Poor to Rich 🥺➜👑
 
-A realistic **poor-to-rich life simulator** with a live 3D scene, built with Three.js. You start at 18 on a footpath with ₹500. Life moves month by month: earn a salary, pay your bills, grow older, and try to become an **Arabpati** (₹100 Crore) before your life ends.
+A realistic **orphan-to-billionaire life simulator** with a live 3D scene, built with Three.js. You are an orphan (anath) who leaves Shanti Anathalay at 14 with ₹200. There is no family to fall back on. Life moves month by month: earn, pay your bills, grow up, and try to become an **Arabpati** (₹100 Crore) before your life ends.
 
 ## How to play
 - Time moves on its own: one month every 6 seconds. Use ⏸ ▶ ⏩ to pause or speed up. The HUD shows your **age** and your **net savings per month**.
-- Every month salary, business profit and bank interest come in. Food, rent, home maintenance, vehicle running costs, gym, kids, loan interest and **income tax** (slab-based) go out.
-- **💼 Kaam:** jobs from beggar (₹2,500/month) to CEO (₹25 L/month). You get an 8% raise for each year in the same job, plus overtime and education (12th, B.Tech, MBA).
-- **🏪 Business:** open branches, see the payback period, and double profit at 10/25/50 branches.
-- **🏠 Ghar:** rent or buy, from a jhopdi to a private island. Owned homes appreciate and can be sold.
-- **🚗 Gaadi:** from a cycle to a helicopter. Vehicles depreciate, cost money to run, and can be resold.
-- **🛍️ Shopping:** work tools, gadgets, fashion (looks) and luxury items.
-- **❤️ Rishte:** parents, the dating app, dates and gifts, proposal and wedding (court, normal or grand), kids and a pet dog. Your partner, kids and dog appear in 3D.
-- **🌴 Life:** health, happiness, smarts and looks; food plan, gym, doctor, library, salon, parties, holidays (Goa to Maldives), casino and lottery.
-- **🏦 Paisa:** monthly statement, bank (6.5%/year), loans (12%/year), shares, gold and crypto.
-- **👤 Profile:** rank, 20 achievements and settings.
-- Random life events with choices (promotion, tax "jugaad", accidents, startup pitch…). Everyone ages: when you die, your child can continue with the inheritance (**next generation**).
+- At 18 you become an adult, and the driving license, business, bank, loans, insurance, shares, casino, dating and foreign travel unlock.
+- Every field has its own tab:
+  - **💼 Kaam:** 14 jobs, from beggar (₹2,500/month) to pilot and CEO (₹25 L/month). Each job has age, education, course or tool requirements. You get an 8% raise each year, and there is overtime.
+  - **🎓 Padhai:** degrees (10th → 12th → Graduation → MBA) plus short courses (Driving License, Spoken English, Computer, Coding, Pilot Training).
+  - **🏪 Business:** branches, payback period, and double profit at 10/25/50 branches.
+  - **🏠 Ghar:** rent or buy. Homes you own but don't live in are **rented out automatically** for monthly income.
+  - **🚗 Gaadi:** everything except the cycle needs a license. Vehicles depreciate, cost money to run, and can be resold.
+  - **🛍️ Shopping:** tools, gadgets (including a DSLR for YouTube), fashion and luxury.
+  - **❤️ Rishte:** visit and donate to the orphanage, dating, marriage, your own kids, **adopting a child from the orphanage**, and a pet dog.
+  - **🍛 Khana:** a monthly food plan plus special treats.
+  - **🏋️ Gym:** memberships from a desi akhada to a celebrity trainer, workouts, yoga, the doctor, and competitions (marathon, boxing, Mr. India).
+  - **✈️ Safar:** from a pilgrimage to Maldives and space tourism.
+  - **▶️ YouTube:** start a channel, upload monthly videos (phone, DSLR or studio), go viral, earn play buttons and sponsorships.
+  - **🎰 Casino:** slots, roulette, coin toss, horse racing and lottery.
+  - **🏦 Bank:** monthly statement, savings (6.5%), FD (7.5%, 12 months), health and car insurance, loans.
+  - **📈 Shares:** stocks, gold and crypto with live charts and news.
+  - **👤 Profile:** rank, 28 achievements and settings.
+- Random life events with choices. When you die, a child (your own or adopted) can carry on the inheritance as the **next generation**.
 
 ## Run
 It's a static site, so any web server works:

@@ -69,7 +69,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06080d;color:var(--te
 /* bottom sheet */
 #sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet);z-index:15;background:linear-gradient(180deg,#141b2b,#0b0f1a);border-top:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
 #tabs{display:flex;padding:6px 6px 0;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0} #tabs::-webkit-scrollbar{display:none}
-#tabs button{flex:1 0 62px;min-width:62px;padding:6px 2px 8px;border:none;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px}
+#tabs button{flex:1 0 58px;min-width:58px;padding:6px 2px 8px;border:none;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px}
 #tabs button span{font:700 12px 'Rajdhani'}
 #tabs button.on{background:rgba(255,209,102,.12);color:var(--gold)}
 #tabs button.dot::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--bad);position:relative;top:-40px;left:14px;margin-bottom:-7px}
