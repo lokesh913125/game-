@@ -107,8 +107,9 @@ setTimeout(() => {
 
 $('#sel-q').onchange = e => applyQuality(e.target.value);
 $('#btn-continue').onclick = () => start(true);
+let newArmed = false;
 $('#btn-new').onclick = () => {
-  if (hasSave && !confirm('Start a new game? Your current save will be overwritten.')) return;
+  if (hasSave && !newArmed) { newArmed = true; $('#btn-new').textContent = '⚠ TAP AGAIN — OLD SAVE WILL BE DELETED'; return; }
   Game.wipe(); start(false);
 };
 

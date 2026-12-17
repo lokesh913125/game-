@@ -321,7 +321,7 @@ export class UI {
     const s = this.g.s.settings;
     return `<h4>Graphics</h4><div class="row wrap">${['low', 'medium', 'high', 'ultra'].map(q => btn(q.toUpperCase(), 'q:' + q, s.quality === q ? 'gold' : '')).join('')}</div>
       <h4>Audio</h4><div class="row wrap">${btn('Sound FX: ' + (s.sound ? 'ON' : 'OFF'), 'sfx', s.sound ? 'good' : '')}${btn('Music: ' + (s.music ? 'ON' : 'OFF'), 'music', s.music ? 'good' : '')}</div>
-      <h4>Game</h4><div class="row wrap">${btn('💾 Save now', 'save')}${btn('🔄 Respawn at home', 'respawn')}${btn('🗑️ Delete save & restart', 'reset', 'bad')}</div>`;
+      <h4>Game</h4><div class="row wrap">${btn('💾 Save now', 'save')}${btn('🔄 Respawn at home', 'respawn')}${this.resetArmed ? btn('⚠ Yes, delete everything', 'reset2', 'bad') : btn('🗑️ Delete save & restart', 'reset', 'bad')}</div>`;
   }
 
   // ── actions ──
@@ -376,7 +376,8 @@ export class UI {
       case 'sfx': s.settings.sound = !s.settings.sound; g.audio.setSfx(s.settings.sound); break;
       case 'music': s.settings.music = !s.settings.music; g.audio.setMusic(s.settings.music); break;
       case 'respawn': this.close(); this.onRespawn?.('home'); return;
-      case 'reset': if (confirm('Delete your save and start again from the footpath?')) { this.g.constructor.wipe(); g.noSave = true; location.reload(); } return;
+      case 'reset': this.resetArmed = true; break;
+      case 'reset2': this.g.constructor.wipe(); g.noSave = true; location.reload(); return;
     }
     this.renderPanel();
   }
