@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06080d">
+<meta name="description" content="RISE UP 3D — a full 3D open-city Poor to Rich life simulator. Footpath se Arabpati tak!">
+<title>RISE UP 3D — Poor to Rich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- ───── Start menu ───── -->
+<div id="menu">
+  <div class="menu-bg"></div>
+  <div class="menu-box">
+    <div class="logo">RISE UP <span>3D</span></div>
+    <div class="tag-line">Footpath se <b>Arabpati</b> tak 👑</div>
+    <div id="loading"><div class="ld-bar"><i></i></div><div class="ld-text">Building the city…</div></div>
+    <div id="menu-buttons" class="hidden">
+      <button class="mbtn gold" id="btn-continue">▶ CONTINUE</button>
+      <button class="mbtn" id="btn-new">✦ NEW GAME</button>
+      <div class="menu-q">Graphics:
+        <select id="sel-q"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select>
+      </div>
+      <div class="menu-help"><b>PC:</b> WASD move · Mouse drag look · Shift sprint · Space jump · E interact · V vehicle · J job · P phone · M map<br><b>Mobile:</b> left joystick · drag right side to look · on-screen buttons</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── HUD ───── -->
+<div id="hud" class="hidden">
+  <div id="stats" class="glass">
+    <div id="h-rank">🥺 Footpath Fakir</div>
+    <div class="money"><span>💵</span><b id="h-cash">₹0</b></div>
+    <div class="money small"><span>🏦</span><b id="h-bank">₹0</b><span class="nw">NW <b id="h-nw">₹0</b></span></div>
+    <div id="h-goal" title="Progress to Arabpati"><i></i></div>
+  </div>
+  <div id="clock" class="glass"><b id="h-day">Day 1</b><span id="h-time">7:00 AM</span></div>
+  <div id="mapwrap"><canvas id="minimap" width="190" height="190"></canvas></div>
+  <div id="mission" class="glass"></div>
+  <div id="needs" class="glass">
+    <div class="need" id="n-hunger"><span>🍔</span><div class="bar"><i></i></div></div>
+    <div class="need" id="n-energy"><span>⚡</span><div class="bar"><i></i></div></div>
+    <div class="need" id="n-health"><span>❤️</span><div class="bar"><i></i></div></div>
+    <div class="need" id="n-happy"><span>😊</span><div class="bar"><i></i></div></div>
+  </div>
+  <div id="speedo" class="glass"></div>
+  <div id="prompt"></div>
+  <div id="toasts"></div>
+  <div id="bigtoast"></div>
+
+  <div id="quick">
+    <button class="qb" id="b-task" title="Job task (J)">💼</button>
+    <button class="qb" id="b-veh" title="Vehicle (V)">🚗</button>
+    <button class="qb" id="b-map" title="Map (M)">🗺️</button>
+    <button class="qb" id="b-phone" title="Phone (P)">📱</button>
+  </div>
+
+  <!-- mobile controls -->
+  <div id="touch">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <button class="tb" id="t-act">E</button>
+    <button class="tb" id="t-jump">⤒</button>
+    <button class="tb" id="t-sprint">⚡</button>
+    <button class="tb heli-only" id="t-up">⬆</button>
+    <button class="tb heli-only" id="t-down">⬇</button>
+  </div>
+</div>
+
+<!-- ───── Panels ───── -->
+<div id="panel">
+  <div class="panel-head"><div id="panel-title"></div><button id="panel-close">✕</button></div>
+  <div id="panel-body"></div>
+</div>
+<div id="skip"><div class="skip-label">Working…</div><div class="skip-bar"><i></i></div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
